@@ -51,6 +51,7 @@ Paths below are under `https://superassist.app/`.
 | Something the user should own                                          | `how-to/make-an-action-consequential.md`                                                                                                           |
 | Opening other pages                                                    | `how-to/add-go-to-page.md`                                                                                                                         |
 | Several threads                                                        | `components/panel/threads.md`                                                                                                                      |
+| What's new, or placing a highlighted update's banner with `Highlight`  | `components/panel/whats-new.md`                                                                                                                    |
 | The exact model text and tool answers                                  | `reference/model-context.md`                                                                                                                       |
 
 ## Lend what a page has
