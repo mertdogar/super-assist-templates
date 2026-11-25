@@ -12157,7 +12157,7 @@ function hook(stdin, data = process.env.CLAUDE_PLUGIN_DATA) {
 		const changed = kept?.[app] ? changes(kept[app], catalog) : [];
 		if (changed.length === 0) return [];
 		const where = apps.length > 1 ? relative(cwd, app) || "." : void 0;
-		return [`The assisted pages in ${where ?? "the code"} changed: ${changed.join(", ")}. Run /super-assist sync${where ? ` ${where}` : ""} so the project's page catalog on Super Assist matches the code.`];
+		return [`The assisted pages in ${where ?? "the code"} changed: ${changed.join(", ")}. Run /super-assist sync${where ? ` ${where}` : ""} so the project's page catalog on Super Assist matches the code, and once the changes are committed, /super-assist update to draft updates telling end users what changed, for a member to publish.`];
 	});
 	if (nudges.length === 0) return;
 	return JSON.stringify({ hookSpecificOutput: {

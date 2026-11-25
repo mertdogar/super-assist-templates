@@ -115,7 +115,7 @@ Without `--json` it prints a summary for the user. With no app dir in a reposito
 Routing:
 
 - **No argument:** read [reference/routing.md](reference/routing.md) and present its menu. Run a command only once the user picks it.
-- **A command named or clearly implied**, as the plugin's Stop hook names `sync`: load its reference and follow it. Ask once if two commands fit.
+- **A command named or clearly implied**, as the plugin's Stop hook names `sync` and `update`: load its reference and follow it. Ask once if two commands fit.
 - **Otherwise:** the request is building with the library. Follow the guide above, then [Verify](#verify).
 
 `setup`, `sync`, `journey`, `article`, `update`, `identity` and `doctor` call Super Assist; each starts from [reference/connect.md](reference/connect.md).

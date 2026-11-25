@@ -1,5 +1,5 @@
 {
-  "description": "Keep the session's first scan of the assisted pages, and ask the agent to sync the Super Assist page catalog once they change",
+  "description": "Keep the session's first scan of the assisted pages, and ask the agent to sync the Super Assist page catalog and draft updates once they change",
   "hooks": {
     "SessionStart": [
       {
