@@ -1,7 +1,7 @@
 ---
 name: super-assist
-description: Builds with @super-assist/react, the assistant beside every page of a React app, and keeps the app's Super Assist project in step with its code. Use when code imports @super-assist/react; when the user wants an in-app assistant that reads a page, presses its buttons, fills its forms or runs its tools; or to set up Super Assist, sync its page catalog, draft journeys or help center articles, sign its end users' identity or check an app's setup.
-argument-hint: "[setup | sync [dir] | page [route] | journey [goal] | article [topic] | identity | doctor]"
+description: Builds with @super-assist/react, the assistant beside every page of a React app, and keeps the app's Super Assist project in step with its code. Use when code imports @super-assist/react; when the user wants an in-app assistant that reads a page, presses its buttons, fills its forms or runs its tools; or to set up Super Assist, sync its page catalog, draft journeys, help center articles or updates from its commits, sign its end users' identity or check an app's setup.
+argument-hint: "[setup | sync [dir] | page [route] | journey [goal] | article [topic] | update | identity | doctor]"
 ---
 
 # super-assist
@@ -23,6 +23,7 @@ Name things in these words. The docs, the props and the model's text use them.
 - **Page catalog**: the project's record of the app's assisted pages, each with its path, name, instructions and the actions and fields it lends. **Sync** makes it match the code.
 - **Journey**: steps that walk end users through the app toward a goal, each a page by its path and optionally one action or field it lends. Drafted by you, shown to end users once a member publishes it.
 - **Help center**: the project's public site of **articles**, grouped in **collections**, which anyone reads and searches without signing in. The agent answers from published articles and offers those attached to the page an end user is on. Drafted by you, shown to readers once a member publishes them.
+- **Update**: one dated item telling end users what changed in the app or what they should know, read in the panel's **What's new**. Drafted by you from the app's commits, each recording the last commit it covers; shown to end users once a member publishes it.
 - **End user**: a person using the app, passed as `user` with the `companies` they belong to and the `company` they are in. **Verified** when the app's server signs who they are with the project's **identity secret**, **unverified** when the app passes them as they are, or a **visitor** when it passes no one.
 
 ## Docs
@@ -106,6 +107,7 @@ Without `--json` it prints a summary for the user. With no app dir in a reposito
 | `page [route]`    | Makes a route's page assisted: its name, instructions, content, actions and fields                             | [reference/page.md](reference/page.md)         |
 | `journey [goal]`  | Drafts journeys from the page catalog, as `manual` drafts a member publishes                                   | [reference/journey.md](reference/journey.md)   |
 | `article [topic]` | Drafts help center articles from the app's code, attached to its pages, as drafts a member publishes           | [reference/article.md](reference/article.md)   |
+| `update`          | Drafts updates from the commits since the newest one, one per change end users see, for a member to publish    | [reference/update.md](reference/update.md)     |
 | `identity`        | Signs the signed-in user: the identity secret in the server's env file, a token route, the runtime fetching it | [reference/identity.md](reference/identity.md) |
 | `doctor`          | Checks the library, the key, the connection, the project, catalog drift and journeys naming what's gone        | [reference/doctor.md](reference/doctor.md)     |
 
@@ -115,7 +117,7 @@ Routing:
 - **A command named or clearly implied**, as the plugin's Stop hook names `sync`: load its reference and follow it. Ask once if two commands fit.
 - **Otherwise:** the request is building with the library. Follow the guide above, then [Verify](#verify).
 
-`setup`, `sync`, `journey`, `article`, `identity` and `doctor` call Super Assist; each starts from [reference/connect.md](reference/connect.md).
+`setup`, `sync`, `journey`, `article`, `update`, `identity` and `doctor` call Super Assist; each starts from [reference/connect.md](reference/connect.md).
 
 ## Verify
 
