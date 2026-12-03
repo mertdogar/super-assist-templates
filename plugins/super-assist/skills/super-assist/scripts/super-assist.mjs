@@ -11591,7 +11591,8 @@ const LENDS = {
 	AssistedInput: "field",
 	AssistedField: "field",
 	useAssistedAction: "action",
-	useAssistedInput: "field"
+	useAssistedInput: "field",
+	useAssistedTool: "tool"
 };
 const SOURCE = /\.[mc]?[jt]sx?$/;
 const BUILT = /* @__PURE__ */ new Set([
@@ -11728,7 +11729,7 @@ function scan(root) {
 					const { callee, arguments: args } = node;
 					if (callee.type !== "Identifier" || !callee.name.startsWith("use")) return;
 					const target = bind(module, callee.name);
-					if (target && "library" in target) lend(target.library, objectProps(args[0]), node, module);
+					if (target && "library" in target) lend(target.library, LENDS[target.library] === "tool" ? /* @__PURE__ */ new Map([["name", args[0]]]) : objectProps(args[0]), node, module);
 				}
 			});
 		};
@@ -11755,10 +11756,14 @@ function scan(root) {
 					...instructions !== void 0 && { instructions }
 				};
 			}
-			if (kind !== "action" && kind !== "field") return;
+			if (kind !== "action" && kind !== "field" && kind !== "tool") return;
 			const name = value("name");
 			const prior = name ? found.elements.get(name) : void 0;
 			if (!name) gap(kind, "name");
+			else if (kind === "tool") found.elements.set(name, {
+				name,
+				kind
+			});
 			else if (props.has("id") || prior?.byId) found.elements.set(name, {
 				name,
 				kind,
@@ -11944,7 +11949,7 @@ function scan(root) {
 function summary({ routers, body, destinations, dynamic }, app = ".") {
 	const lines = [`${app}, ${routers.join(" and ")}: ${body.pages.length} assisted pages`];
 	for (const page of body.pages) {
-		const elements = page.elements.map(({ name, byId }) => byId ? `${name} (by id)` : name);
+		const elements = page.elements.map(({ name, kind, byId }) => byId ? `${name} (by id)` : kind === "tool" ? `${name} (tool)` : name);
 		lines.push(`  ${page.path}  ${page.name || "?"}${elements.length > 0 ? `: ${elements.join(", ")}` : ""}`);
 	}
 	lines.push(destinations.file ? `destinations in ${destinations.file}:${destinations.line}` : "destinations: no AssistedProvider with a readable destinations object");
@@ -11952,7 +11957,7 @@ function summary({ routers, body, destinations, dynamic }, app = ".") {
 	for (const { key, path } of destinations.wrong) lines.push(`  names ${key}: ${path}, which no route has`);
 	if (dynamic.length > 0) lines.push("Not readable statically:");
 	for (const { path, what, element, file, line, source } of dynamic) {
-		const of = what === "label" ? `label of ${element}` : what === "action" || what === "field" ? `${what} name` : what;
+		const of = what === "label" ? `label of ${element}` : what === "action" || what === "field" || what === "tool" ? `${what} name` : what;
 		lines.push(`  ${file}:${line}  ${of} on ${path}: ${source}`);
 	}
 	lines.push("", "super-assist scan --json prints the pages post body.");

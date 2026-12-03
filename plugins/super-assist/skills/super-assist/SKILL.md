@@ -20,8 +20,8 @@ Name things in these words. The docs, the props and the model's text use them.
 - **Consequential**: an effect the user owns. The assistant **rings** it (points at it for the user to press) or asks in the panel first.
 - **Panel**: where the conversation shows: floating, as a sheet, or embedded.
 - **Project**: the app on Super Assist, with its publishable key (`pk_…`), allowed origins and default **agent**, the organization's named assistant.
-- **Page catalog**: the project's record of the app's assisted pages, each with its path, name, instructions and the actions and fields it lends. **Sync** makes it match the code.
-- **Journey**: steps that walk end users through the app toward a goal, each a page by its path and optionally one action or field it lends. Drafted by you, shown to end users once a member publishes it.
+- **Page catalog**: the project's record of the app's assisted pages, each with its path, name, instructions and the actions, fields and tools it lends. **Sync** makes it match the code.
+- **Journey**: steps that walk end users through the app toward a goal, each a page by its path and optionally one action or field it lends, or one tool it lends, which the step runs when the end user presses its button. Drafted by you, shown to end users once a member publishes it.
 - **Help center**: the project's public site of **articles**, grouped in **collections**, which anyone reads and searches without signing in. The agent answers from published articles and offers those attached to the page an end user is on. Drafted by you, shown to readers once a member publishes them.
 - **Update**: one dated item telling end users what changed in the app or what they should know, read in the panel's **What's new**. Drafted by you from the app's commits, each recording the last commit it covers; shown to end users once a member publishes it.
 - **End user**: a person using the app, passed as `user` with the `companies` they belong to and the `company` they are in. **Verified** when the app's server signs who they are with the project's **identity secret**, **unverified** when the app passes them as they are, or a **visitor** when it passes no one.
@@ -93,9 +93,9 @@ Don't ask the user for the list of pages. Read it from the app's router, and wri
 `<skill dir>` is the directory that contains this SKILL.md. From the user's repository, `node <skill dir>/scripts/super-assist.mjs scan [app dir] --json` reads the app's routes (Next.js app router, TanStack Router file routes) and its Assisted components, with Node and nothing to install. It prints:
 
 - `app`: the app's directory, relative to where you ran it.
-- `body`: the exact body of the page catalog post, `{ replace: true, pages }`.
+- `body`: the exact body of the page catalog post, `{ replace: true, pages }`. A tool from `useAssistedTool` is there by its name alone; its page reports its description and parameters when shown.
 - `destinations`: the file and line of `destinations`, with `missing` (each page `path` it lacks, with the route's `file`) and `wrong` (each `key` and `path` no route has).
-- `dynamic`: what the scan couldn't read statically, each gap with its `path`, `what` (`path`, `name`, `instructions`, `action`, `field` or `label`), the `element` for a label, and the `file`, `line` and `source` to read.
+- `dynamic`: what the scan couldn't read statically, each gap with its `path`, `what` (`path`, `name`, `instructions`, `action`, `field`, `tool` or `label`), the `element` for a label, and the `file`, `line` and `source` to read.
 
 Without `--json` it prints a summary for the user. With no app dir in a repository of several apps, it lists them and exits 1: take the app the user named, else ask which.
 
