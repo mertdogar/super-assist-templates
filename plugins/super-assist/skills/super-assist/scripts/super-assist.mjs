@@ -11784,14 +11784,13 @@ function scan(root) {
 		return files(app, root).filter((file) => /^page\.[jt]sx?$/.test(basename(file))).flatMap((file) => {
 			const segments = relative(app, dirname(file)).split(sep).filter(Boolean);
 			if (segments.some((segment) => segment.startsWith("_") || /^\(\.+\)/.test(segment))) return [];
-			let params = 0;
 			let catchAll = false;
 			const parts = segments.filter((segment) => !/^\(.*\)$/.test(segment) && !segment.startsWith("@")).map((segment) => {
 				if (/^\[\[?\.\.\./.test(segment)) catchAll = true;
-				else if (/^\[.+\]$/.test(segment)) return params++, ":id";
+				else if (/^\[.+\]$/.test(segment)) return ":id";
 				return segment;
 			});
-			const modelable = !catchAll && params <= 1;
+			const modelable = !catchAll;
 			const pattern = `/${(modelable ? parts : segments.filter((s) => !/^\(.*\)$/.test(s))).join("/")}`;
 			const page = exported(load(file), "default", 0);
 			return [{
@@ -12024,16 +12023,15 @@ function read$1(file, name) {
 	return module;
 }
 function patternOf(id) {
-	let params = 0;
 	let modelable = true;
 	return {
 		pattern: `/${id.split("/").filter((segment) => segment && !segment.startsWith("_") && !/^\(.*\)$/.test(segment)).map((segment) => {
 			const part = segment.replace(/_$/, "");
 			if (part === "$" || part.includes("{")) modelable = false;
-			else if (part.startsWith("$")) return params++, ":id";
+			else if (part.startsWith("$")) return ":id";
 			return part;
 		}).join("/")}`,
-		modelable: modelable && params <= 1
+		modelable
 	};
 }
 function jsxProps(attributes) {

@@ -29,7 +29,7 @@ Each gap names a `file`, `line` and `source`. Read the code there and write into
 | `instructions`   | the page has no `instructions`                 | the instructions in a few sentences, from what the expression says in every case                         |
 | `action`/`field` | an element whose name is computed is left out  | an element of that `kind` for each name it can take, `byId: true` when rows lend it, else with a `label` |
 | `label`          | the `element`'s label is computed and left out | a `label` saying what pressing or filling it does                                                        |
-| `path`           | a route `go_to_page` can't reach is left out   | nothing: it stays out of the catalog, and the hand-off names it                                          |
+| `path`           | a catch-all route is left out                  | nothing: it stays out of the catalog, and the hand-off names it                                          |
 
 Done when no page in `body` has an empty `name` and every gap is filled or, for a `path`, named for the hand-off.
 

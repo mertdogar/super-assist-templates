@@ -86,7 +86,7 @@ Don't ask the user for the list of pages. Read it from the app's router, and wri
 
 - One entry per route whose page renders an `AssistedPage`. A dialog has no route and no entry.
 - The key is a short lowercase name for the page, the value is the route's path. In the Next.js app router, `app/page.tsx` is `home: "/"` and `app/orders/[id]/page.tsx` is `order: "/orders/:id"`; route groups `(name)` and slots `@name` add nothing to the path.
-- A dynamic segment is written `:id` whatever the route calls it, and `go_to_page` fills only one. Leave out a route with two dynamic segments, or a catch-all.
+- A dynamic segment is written `:id` whatever the route calls it, so `app/orders/[id]/items/[itemId]/page.tsx` is `item: "/orders/:id/items/:id"`. A route with two or more still gets its entry: the page catalog and journeys know its pages by that pattern, and without it every id pair shown becomes a catalog page of its own. `go_to_page` fills only one id, so it leaves that entry out of what it opens. Leave out a catch-all.
 
 ## The scan
 
