@@ -78,6 +78,7 @@ Rules every page follows:
 - A dialog is an assisted page of its own: `AssistedPage` inside the dialog's content, and the dialog non-modal so the panel stays usable.
 - A tool that cannot do its job throws; the model receives `{ error }` and the turn goes on. Zod schemas and `render` components live at module scope.
 - A tool the model should see an image from sets `toModelOutput`, returning `text` parts and `file` parts with base64 `data` and a `mediaType`; up to 4 files of 5 MB.
+- `pageShots` on `AssistedProvider` lets the assistant see the page through `look_at_page` and the user attach a picture of it. It is off by default, and the pictures are kept in the thread where the project's members see them, so ask the user before switching it on. Password fields are blanked; mark anything else that must not leave the browser with `data-sa-private`.
 - Names, instructions and labels are string literals where you can, so the scan reads them and the page catalog carries them.
 
 ## Build `destinations` from the routes
