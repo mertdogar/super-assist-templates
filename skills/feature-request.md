@@ -23,7 +23,7 @@ examples:
    - When the open page lends a request or feedback form, fill its fields, pick its feature request
      topic when it has one, and press the action that sends it. The company's own form is where it
      belongs.
-   - Otherwise call `query_database` on the `captures` database with
-     `insert into featureRequest (request, reason, email) values (?, ?, ?)`: the request in their
-     words, the problem it solves, and their email or null.
+   - Otherwise call `add_row` on the `captures` database's `featureRequest` table, with these
+     `values`: `request`, the request in their words; `reason`, the problem it solves; and `email`,
+     their email or null.
 4. Tell them you passed it to the product team. Leave dates and decisions to that team.

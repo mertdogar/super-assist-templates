@@ -21,7 +21,6 @@ examples:
 3. Record the lead in exactly one place:
    - When the open page lends a contact or request form, fill its fields, pick its sales topic when
      it has one, and press the action that sends it. The company's own form is where it belongs.
-   - Otherwise call `query_database` on the `captures` database with
-     `insert into lead (name, email, company, interest) values (?, ?, ?, ?)` and the four values in
-     `params`, null for any they didn't give.
+   - Otherwise call `add_row` on the `captures` database's `lead` table, with `name`, `email`,
+     `company` and `interest` in `values`, null for any they didn't give.
 4. Tell them the sales team has their details and will write to that email. Leave when to the team.

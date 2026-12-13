@@ -76,6 +76,10 @@ An agent lives in `agents/<name>.md`. Its body is Liquid, like any agent's instr
 | `examplePage`  | The path of the example app's page that shows the agent at work           |
 | `placeholders` | Every bracketed placeholder in its body and its skills                    |
 
+Its databases are installed isolated, and the agent may write to them. A skill records a row with
+`add_row` and reads rows back with `list_rows`; each reaches only the rows of the end user the agent
+is talking to.
+
 ## What every agent already has
 
 Templates build on these and don't restate them:
